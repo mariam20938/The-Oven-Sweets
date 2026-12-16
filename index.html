@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Oven Sweets | حلويات الشيف شيخة - اطلب الآن عبر واتساب</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        espresso: '#1A1412',
+                        gold: '#C59B5F',
+                        goldDark: '#A67C42',
+                        whatsapp: '#25D366',
+                        whatsappDark: '#1EBE5D'
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF7F2;
+            color: #1A1412;
+            overflow-x: hidden;
+        }
+        .font-en {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6CFC7;
+            border-radius: 9999px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-cream text-espresso antialiased selection:bg-espresso selection:text-cream pb-24">
+
+    <!-- ==================== 1. STICKY TOP HEADER (Inspired by eatbirds.co.uk) ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-espresso/10">
+        <div class="max-w-6xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
+            
+            <!-- Right Side (in RTL): Hamburger Menu + Cart -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleMenuDrawer(true)" aria-label="القائمة" class="p-2.5 rounded-full hover:bg-espresso/5 active:scale-95 transition">
+                    <i data-lucide="menu" class="w-6 h-6 text-espresso"></i>
+                </button>
+                
+                <button onclick="toggleCartDrawer(true)" aria-label="سلة الطلبات" class="relative p-2.5 rounded-full hover:bg-espresso/5 active:scale-95 transition">
+                    <i data-lucide="shopping-bag" class="w-6 h-6 text-espresso"></i>
+                    <span id="headerCartBadge" class="hidden absolute -top-0.5 -right-0.5 bg-espresso text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                </button>
+            </div>
+
+            <!-- Center Pill CTA Button (Exact signature dark pill button style) -->
+            <a href="#menu-section" class="bg-espresso text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 rounded-full shadow-md hover:bg-espresso/90 active:scale-95 transition whitespace-nowrap">
+                اطلب الآن • Order Now
+            </a>
+
+            <!-- Left Side (in RTL): Brand Logo & Emblem -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="text-left hidden xs:block">
+                    <span class="font-en font-extrabold tracking-tight text-sm sm:text-lg block leading-none text-espresso">THE OVEN</span>
+                    <span class="font-en font-bold tracking-widest text-[10px] sm:text-xs block leading-none text-goldDark mt-0.5">SWEETS</span>
+                </div>
+                <!-- Custom Cupcake Logo Emblem SVG matching TikTok profile -->
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-gold/40 shadow-sm flex items-center justify-center p-1.5 group-hover:scale-105 transition">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 38L22 54H42L46 38H18Z" stroke="#B5894C" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M25 38V54M32 38V54M39 38V54" stroke="#B5894C" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M15 36C15 31 19 28 24 28C24 22 29 18 35 19C41 20 44 25 44 29C47 30 49 33 49 36C49 37.5 47.5 38 46 38H18C16.5 38 15 37.5 15 36Z" stroke="#B5894C" stroke-width="3" stroke-linejoin="round"/>
+                        <circle cx="33" cy="14" r="3.5" fill="#B5894C"/>
+                        <path d="M34 11C36 8 39 7 41 8" stroke="#B5894C" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (Matching reference layout) ==================== -->
+    <section class="relative w-full min-h-[480px] sm:min-h-[540px] flex items-center justify-center text-center overflow-hidden">
+        <!-- Appetizing Background Image -->
+        <img 
+            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85" 
+            onerror="this.src='https://placehold.co/1200x700/2A1E1A/FAF7F2?text=The+Oven+Sweets'"
+            alt="The Oven Sweets Chocolate Cake" 
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+        >
+        <!-- Rich Dark Warm Overlay for Crisp Contrast -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/75"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-3xl mx-auto px-5 py-12 flex flex-col items-center">
+            <!-- Verified License Pill -->
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-5">
+                <i data-lucide="badge-check" class="w-4 h-4 text-gold"></i>
+                <span>بإشراف الشيف شيخة 👩‍🍳 • مرخّص من دائرة التنمية الاقتصادية</span>
+            </div>
+
+            <!-- Bold Display Headline -->
+            <h1 class="font-en font-extrabold text-white text-4xl sm:text-6xl tracking-tight leading-tight uppercase drop-shadow-md">
+                THE OVEN SWEETS
+            </h1>
+            <h2 class="text-white font-extrabold text-2xl sm:text-4xl mt-2 leading-snug drop-shadow">
+                حلويات مخبوزة بشغف، لتُخلّد في الذاكرة
+            </h2>
+
+            <!-- Subheadline -->
+            <p class="text-white/90 text-sm sm:text-lg font-medium mt-3 max-w-xl">
+                اختر حلوياتك المفضلة من الكيك الفاخر، الكوكيز المحشي، والدونات الطازجة.. ثم اضغط زر الواتساب لإتمام طلبك فوراً.
+            </p>
+
+            <!-- Primary White Pill CTA Button (Exact reference style) -->
+            <div class="mt-7 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                <a href="#menu-section" class="w-full sm:w-auto bg-white text-espresso font-extrabold text-base sm:text-lg px-9 py-4 rounded-full shadow-xl hover:bg-cream active:scale-95 transition flex items-center justify-center gap-2">
+                    <span>تصفح المنيو واطلب الآن</span>
+                    <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                </a>
+                <a href="https://wa.me/971586000519?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20The%20Oven%20Sweets%20%F0%9F%A7%81%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener" class="w-full sm:w-auto bg-whatsapp text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-full shadow-xl hover:bg-whatsappDark active:scale-95 transition flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5 fill-white"></i>
+                    <span>طلب مباشر عبر واتساب</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. INTRO STRIP & DIRECT WHATSAPP BAR (Matching reference bottom section) ==================== -->
+    <section class="bg-cream border-b border-espresso/10">
+        <div class="max-w-4xl mx-auto px-5 py-8 sm:py-10 text-center sm:text-right">
+            <p class="text-espresso text-base sm:text-xl font-semibold leading-relaxed">
+                نُحضّر في <span class="font-en font-extrabold">The Oven Sweets</span> أشهى أنواع الكيك الطبقات، الكوكيز المحشي بالنوتيلا والكيندر، السويس رول، وبوكسات الضيافة والمناسبات بأجود المكونات الطازجة يومياً.
+            </p>
+            
+            <!-- Full-Width Green WhatsApp Action Strip (Inspired by the green bar in the reference screenshot) -->
+            <div class="mt-6">
+                <a href="https://wa.me/971586000519?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B4%D9%8A%D9%81%20%D8%B4%D9%8A%D8%AE%D8%A9%20%F0%9F%91%A9%E2%80%8D%F0%9F%8D%B3%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA%20%D9%85%D9%86%20The%20Oven%20Sweets" target="_blank" rel="noopener" class="w-full bg-whatsapp hover:bg-whatsappDark text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-md hover:shadow-lg active:scale-[0.99] transition flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    <span>تواصل واطلب مباشرة عبر واتساب: 0586000519</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. MENU & CATEGORY TABS ==================== -->
+    <main id="menu-section" class="max-w-6xl mx-auto px-4 pt-10 sm:pt-14">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-goldDark font-en font-bold text-xs tracking-widest uppercase">OUR SIGNATURE MENU</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-espresso mt-1">قائمة الحلويات والمخبوزات</h2>
+            </div>
+            <p class="text-sm text-espresso/70">أضف الأصناف للسلة أو اضغط على زر الواتساب للطلب الفوري</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active bg-espresso text-white font-bold text-sm px-5 py-2.5 rounded-full whitespace-nowrap transition shadow-sm">
+                الكل (8)
+            </button>
+            <button onclick="filterCategory('cakes')" data-cat="cakes" class="cat-btn bg-white text-espresso border border-espresso/15 hover:border-espresso font-bold text-sm px-5 py-2.5 rounded-full whitespace-nowrap transition">
+                الكيك الفاخر 🎂
+            </button>
+            <button onclick="filterCategory('cookies')" data-cat="cookies" class="cat-btn bg-white text-espresso border border-espresso/15 hover:border-espresso font-bold text-sm px-5 py-2.5 rounded-full whitespace-nowrap transition">
+                الكوكيز المحشي 🍪
+            </button>
+            <button onclick="filterCategory('donuts')" data-cat="donuts" class="cat-btn bg-white text-espresso border border-espresso/15 hover:border-espresso font-bold text-sm px-5 py-2.5 rounded-full whitespace-nowrap transition">
+                الدونات والسويس رول 🍩
+            </button>
+            <button onclick="filterCategory('boxes')" data-cat="boxes" class="cat-btn bg-white text-espresso border border-espresso/15 hover:border-espresso font-bold text-sm px-5 py-2.5 rounded-full whitespace-nowrap transition">
+                بوكسات ومشروبات 🥤
+            </button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Rendered dynamically via JS -->
+        </div>
+
+    </main>
+
+    <!-- ==================== 5. TIKTOK & BRAND TRUST SECTION ==================== -->
+    <section class="max-w-6xl mx-auto px-4 mt-16">
+        <div class="bg-espresso text-cream rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+            <div class="text-center md:text-right max-w-xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 text-gold text-xs font-bold px-3.5 py-1.5 rounded-full mb-3">
+                    <span>@theovens_</span>
+                    <span>•</span>
+                    <span>شاهد كواليس الخبز والتزيين</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-black leading-snug">
+                    تابع إبداعات الشيف شيخة على تيك توك
+                </h3>
+                <p class="text-cream/80 text-sm sm:text-base mt-2">
+                    اكتشف أحدث تصاميم الكيك، فيديوهات تقطيع كيكة الشوكولاتة الغنية، والكوكيز الذائب قبل أن تطلب.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                <a href="https://www.tiktok.com/@theovens_" target="_blank" rel="noopener" class="w-full sm:w-auto bg-white text-espresso font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-full hover:bg-cream active:scale-95 transition flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    <span>زيارة حساب TikTok</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. FOOTER ==================== -->
+    <footer class="mt-16 border-t border-espresso/10 bg-white">
+        <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-right">
+            <div>
+                <h4 class="font-en font-black text-xl text-espresso">THE OVEN SWEETS</h4>
+                <p class="text-sm text-espresso/70 mt-1">Crafted with passion, made to be remembered. • Chef Shaikhah 👩‍🍳</p>
+                <p class="text-xs text-goldDark font-bold mt-1">مرخّص من دائرة التنمية الاقتصادية • Licensed by Department of Economy</p>
+            </div>
+            <div class="flex flex-col sm:items-end gap-2">
+                <a href="https://wa.me/971586000519" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-extrabold text-whatsappDark hover:underline">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span>للطلبات واتساب: 0586000519</span>
+                </a>
+                <a href="https://www.tiktok.com/@theovens_" target="_blank" rel="noopener" class="text-xs font-bold text-espresso/60 hover:text-espresso">
+                    TikTok: @theovens_
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING BOTTOM WHATSAPP CART BAR ==================== -->
+    <div id="floatingCartBar" class="fixed bottom-4 inset-x-4 z-30 max-w-2xl mx-auto transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-espresso text-white rounded-full p-2 pl-3 pr-5 shadow-2xl border border-white/15 flex items-center justify-between gap-3">
+            <button onclick="toggleCartDrawer(true)" class="flex items-center gap-3 text-right">
+                <span id="floatingCount" class="bg-gold text-espresso font-black text-sm w-8 h-8 rounded-full flex items-center justify-center">0</span>
+                <div>
+                    <p class="text-xs text-white/75 leading-none">إجمالي السلة</p>
+                    <p id="floatingTotal" class="font-extrabold text-base sm:text-lg leading-tight mt-0.5">0 د.إ</p>
+                </div>
+            </button>
+            <button onclick="toggleCartDrawer(true)" class="bg-whatsapp hover:bg-whatsappDark text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full shadow transition flex items-center gap-2 active:scale-95">
+                <span>إتمام الطلب واتساب</span>
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OVER SHOPPING CART & WHATSAPP CHECKOUT DRAWER ==================== -->
+    <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cartDrawer" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-cream z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 bg-white border-b border-espresso/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-espresso"></i>
+                <h3 class="font-black text-lg text-espresso">سلة طلباتك</h3>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-espresso/5">
+                <i data-lucide="x" class="w-5 h-5 text-espresso"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Items injected via JS -->
+        </div>
+
+        <!-- Customer Details & WhatsApp Checkout Form -->
+        <div id="cartCheckoutFooter" class="p-5 bg-white border-t border-espresso/10 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                    <label class="block text-xs font-bold text-espresso/75 mb-1">الاسم الكريم *</label>
+                    <input id="custName" type="text" placeholder="مثال: سارة محمد" class="w-full bg-cream border border-espresso/15 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-espresso">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-espresso/75 mb-1">الإمارة / المنطقة *</label>
+                    <input id="custAddress" type="text" placeholder="دبي / الشارقة / عجمان..." class="w-full bg-cream border border-espresso/15 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-espresso">
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-espresso/75 mb-1">ملاحظات أو كتابة على الكيك (اختياري)</label>
+                <input id="custNotes" type="text" placeholder="مثال: Happy Birthday أو بدون مكسرات" class="w-full bg-cream border border-espresso/15 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-espresso">
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-espresso/10">
+                <span class="font-bold text-espresso/80">المجموع الكلي:</span>
+                <span id="drawerTotalPrice" class="font-black text-xl text-espresso">0 د.إ</span>
+            </div>
+
+            <!-- Ready WhatsApp Order Button -->
+            <button onclick="sendWhatsAppOrder()" class="w-full bg-whatsapp hover:bg-whatsappDark text-white font-black text-base py-4 px-6 rounded-full shadow-lg hover:shadow-xl active:scale-[0.98] transition flex items-center justify-center gap-2.5">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>إرسال الطلب عبر واتساب الآن</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== NAVIGATION MENU DRAWER ==================== -->
+    <div id="menuOverlay" onclick="toggleMenuDrawer(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="menuDrawer" class="fixed top-0 right-0 bottom-0 w-72 bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
+        <div>
+            <div class="flex items-center justify-between pb-5 border-b border-espresso/10">
+                <span class="font-en font-black text-lg text-espresso">THE OVEN SWEETS</span>
+                <button onclick="toggleMenuDrawer(false)" class="p-2 rounded-full hover:bg-espresso/5">
+                    <i data-lucide="x" class="w-5 h-5 text-espresso"></i>
+                </button>
+            </div>
+            <nav class="mt-6 space-y-3 font-bold text-base">
+                <a href="#menu-section" onclick="toggleMenuDrawer(false); filterCategory('all')" class="block py-2 px-3 rounded-xl hover:bg-espresso/5">جميع الحلويات</a>
+                <a href="#menu-section" onclick="toggleMenuDrawer(false); filterCategory('cakes')" class="block py-2 px-3 rounded-xl hover:bg-espresso/5">الكيك الفاخر 🎂</a>
+                <a href="#menu-section" onclick="toggleMenuDrawer(false); filterCategory('cookies')" class="block py-2 px-3 rounded-xl hover:bg-espresso/5">الكوكيز المحشي 🍪</a>
+                <a href="#menu-section" onclick="toggleMenuDrawer(false); filterCategory('donuts')" class="block py-2 px-3 rounded-xl hover:bg-espresso/5">الدونات والسويس رول 🍩</a>
+                <a href="#menu-section" onclick="toggleMenuDrawer(false); filterCategory('boxes')" class="block py-2 px-3 rounded-xl hover:bg-espresso/5">بوكسات ومشروبات 🥤</a>
+                <a href="https://www.tiktok.com/@theovens_" target="_blank" rel="noopener" class="block py-2 px-3 rounded-xl hover:bg-espresso/5 text-goldDark">حساب التيك توك @theovens_</a>
+            </nav>
+        </div>
+        <div class="pt-5 border-t border-espresso/10">
+            <p class="text-xs text-espresso/70 mb-3">بإشراف الشيف شيخة 👩‍🍳<br>مرخّص من دائرة التنمية الاقتصادية</p>
+            <a href="https://wa.me/971586000519" target="_blank" rel="noopener" class="w-full bg-whatsapp text-white font-bold text-sm py-3 rounded-full flex items-center justify-center gap-2">
+                <span>واتساب: 0586000519</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-espresso text-white text-sm font-bold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-whatsapp"></i>
+        <span id="toastMsg">تمت الإضافة للسلة</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Store Configuration
+        const WHATSAPP_NUMBER = "971586000519"; // UAE format for 0586000519
+
+        // Authentic Menu Products based on @theovens_ TikTok showcase
+        const products = [
+            {
+                id: 1,
+                category: "cakes",
+                badge: "الأكثر طلباً 🔥",
+                name: "كيكة الشوكولاتة الفاخرة طبقات",
+                enName: "Rich Layered Chocolate Fudge Cake",
+                desc: "طبقات كيك شوكولاتة غنية وهشة مغطاة بكريمة الفادج البلجيكي الناعمة وشعار The Oven Sweets.",
+                price: 180,
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                category: "cookies",
+                badge: "ذائب وطازج 🍪",
+                name: "بوكس كوكيز محشي نوتيلا وكيندر",
+                enName: "Stuffed Nutella & Kinder Cookies Box",
+                desc: "كوكيز مخبوز طازجاً مقرمش من الخارج وطري من الداخل بحشوة النوتيلا الغنية وقطع الكيندر.",
+                price: 85,
+                image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                category: "cakes",
+                badge: "فواكه طازجة 🍓",
+                name: "كيكة التوت والفواكه الاستوائية",
+                enName: "Fresh Berries & Tropical Fruit Cake",
+                desc: "كيكة فانيليا وكريمة خفيفة مزينة بالتوت البري، الفراولة، والكيوي الطازج مع رقائق اللوز المحمص.",
+                price: 195,
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                category: "donuts",
+                badge: "خفيف وهش 🍓",
+                name: "سويس رول الفراولة والكريمة",
+                enName: "Strawberry Cream Swiss Roll",
+                desc: "رول إسفنجي طري محشو بكريمة الفانيليا الطازجة ومربى الفراولة مع رشة سكر ناعم.",
+                price: 95,
+                image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                category: "donuts",
+                badge: "بوكس الجمعات 🍩",
+                name: "دونات محشية نوتيلا وسكر ناعم",
+                enName: "Nutella & Sugar Mini Donuts Box",
+                desc: "بوكس ميني دونات هشة مخبوزة بعناية، محشية بالنوتيلا ومغطاة بالسكر الناعم للضيافة.",
+                price: 75,
+                image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                category: "cakes",
+                badge: "حسب الطلب 🎂",
+                name: "كيكة المناسبات وأعياد الميلاد",
+                enName: "Custom Floral & Celebration Cake",
+                desc: "تصميم أنيق بألوان الباستيل والورود اليدوية مع إمكانية كتابة عبارتك الخاصة للمناسبة.",
+                price: 220,
+                image: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 7,
+                category: "boxes",
+                badge: "توزيعات مميزة 🍮",
+                name: "بوكس أكواب البودينغ والشوكولاتة",
+                enName: "Signature Chocolate Pudding Cups Box",
+                desc: "أكواب بودينغ الشوكولاتة والمانجو الفردية بتنسيق أنيق مثالي للضيافة والتوزيعات.",
+                price: 110,
+                image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 8,
+                category: "boxes",
+                badge: "انتعاش المناسبات 🍹",
+                name: "بوكس مشروبات القهوة والموهيتو المعبأة",
+                enName: "Event Bottled Cold Brew & Mojitos",
+                desc: "قوارير زجاجية أنيقة بشعار المتجر من القهوة الباردة أو الموهيتو المنعش للمناسبات.",
+                price: 130,
+                image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // Cart State: { productId: quantity }
+        let cart = {};
+        let currentCategory = 'all';
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            lucide.createIcons();
+        });
+
+        // Filter by Category
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn active bg-espresso text-white font-bold text-sm px-5 py-2.5 rounded-full whitespace-nowrap transition shadow-sm";
+                } else {
+                    btn.className = "cat-btn bg-white text-espresso border border-espresso/15 hover:border-espresso font-bold text-sm px-5 py-2.5 rounded-full whitespace-nowrap transition";
+                }
+            });
+            renderProducts();
+        }
+
+        // Render Menu Cards
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filtered = currentCategory === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const qtyInCart = cart[item.id] || 0;
+                const directWaText = encodeURIComponent(`السلام عليكم The Oven Sweets 🧁، أرغب بطلب:\n• ${item.name} (${item.price} د.إ)\nالكمية: 1`);
+                const directWaUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${directWaText}`;
+
+                return `
+                <article class="bg-white rounded-3xl overflow-hidden border border-espresso/10 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative h-60 sm:h-64 overflow-hidden bg-cream">
+                            <img 
+                                src="${item.image}" 
+                                onerror="this.src='https://placehold.co/600x500/FAF7F2/1A1412?text=The+Oven+Sweets'"
+                                alt="${item.name}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-xs text-espresso text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">
+                                ${item.badge}
+                            </span>
+                            <span class="absolute bottom-3 left-3 bg-espresso text-white font-extrabold text-sm px-4 py-1.5 rounded-full shadow-md">
+                                ${item.price} د.إ
+                            </span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-5 pb-3">
+                            <p class="font-en text-[11px] font-bold text-goldDark uppercase tracking-wider">${item.enName}</p>
+                            <h3 class="font-black text-lg sm:text-xl text-espresso mt-1 leading-snug">${item.name}</h3>
+                            <p class="text-espresso/70 text-xs sm:text-sm mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="p-5 pt-2 flex items-center gap-2">
+                        ${qtyInCart === 0 ? `
+                            <button onclick="updateCart(${item.id}, 1)" class="flex-1 bg-espresso hover:bg-espresso/90 text-white font-bold text-sm py-3 px-4 rounded-full active:scale-95 transition flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        ` : `
+                            <div class="flex-1 bg-cream border border-espresso/20 rounded-full py-1.5 px-2 flex items-center justify-between">
+                                <button onclick="updateCart(${item.id}, 1)" class="w-8 h-8 rounded-full bg-espresso text-white flex items-center justify-center font-bold active:scale-90 transition">+</button>
+                                <span class="font-black text-base text-espresso">${qtyInCart}</span>
+                                <button onclick="updateCart(${item.id}, -1)" class="w-8 h-8 rounded-full bg-white text-espresso border border-espresso/15 flex items-center justify-center font-bold active:scale-90 transition">-</button>
+                            </div>
+                        `}
+
+                        <!-- Quick Single-Item WhatsApp Order Button -->
+                        <a href="${directWaUrl}" target="_blank" rel="noopener" title="طلب فوري عبر واتساب" class="bg-whatsapp hover:bg-whatsappDark text-white p-3 rounded-full shadow-sm active:scale-95 transition flex items-center justify-center">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        </a>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Update Cart Quantities
+        function updateCart(id, delta) {
+            const current = cart[id] || 0;
+            const next = current + delta;
+
+            if (next <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = next;
+                if (delta > 0 && current === 0) {
+                    const item = products.find(p => p.id === id);
+                    showToast(`تمت إضافة "${item.name}" للسلة`);
+                }
+            }
+
+            renderProducts();
+            updateCartUI();
+        }
+
+        // Update Badges, Floating Bar, and Drawer Content
+        function updateCartUI() {
+            const entries = Object.entries(cart);
+            let totalCount = 0;
+            let totalPrice = 0;
+
+            entries.forEach(([id, qty]) => {
+                const product = products.find(p => p.id === Number(id));
+                if (product) {
+                    totalCount += qty;
+                    totalPrice += product.price * qty;
+                }
+            });
+
+            // Header Badge
+            const headerBadge = document.getElementById('headerCartBadge');
+            if (totalCount > 0) {
+                headerBadge.textContent = totalCount;
+                headerBadge.classList.remove('hidden');
+            } else {
+                headerBadge.classList.add('hidden');
+            }
+
+            // Floating Bottom Bar
+            const floatingBar = document.getElementById('floatingCartBar');
+            if (totalCount > 0) {
+                document.getElementById('floatingCount').textContent = totalCount;
+                document.getElementById('floatingTotal').textContent = `${totalPrice} د.إ`;
+                floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+            } else {
+                floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+            }
+
+            // Cart Drawer Items
+            const container = document.getElementById('cartItemsContainer');
+            const checkoutFooter = document.getElementById('cartCheckoutFooter');
+            document.getElementById('drawerTotalPrice').textContent = `${totalPrice} د.إ`;
+
+            if (entries.length === 0) {
+                checkoutFooter.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-espresso/5 flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8 text-espresso/40"></i>
+                        </div>
+                        <h4 class="font-extrabold text-lg text-espresso">سلتك فارغة حالياً</h4>
+                        <p class="text-sm text-espresso/60 mt-1 max-w-xs">اختر من تشكيلتنا الشهية من الكيك والكوكيز لإرسال طلبك عبر الواتساب.</p>
+                        <button onclick="toggleCartDrawer(false)" class="mt-5 bg-espresso text-white font-bold text-sm px-6 py-2.5 rounded-full">
+                            تصفح المنيو
+                        </button>
+                    </div>
+                `;
+            } else {
+                checkoutFooter.classList.remove('hidden');
+                container.innerHTML = entries.map(([id, qty]) => {
+                    const p = products.find(item => item.id === Number(id));
+                    return `
+                    <div class="bg-white p-3.5 rounded-2xl border border-espresso/10 flex items-center gap-3">
+                        <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h5 class="font-bold text-sm text-espresso truncate">${p.name}</h5>
+                            <p class="text-xs font-extrabold text-goldDark mt-0.5">${p.price * qty} د.إ <span class="text-espresso/50 font-normal">(${p.price} × ${qty})</span></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-cream rounded-full p-1 border border-espresso/10">
+                            <button onclick="updateCart(${p.id}, 1)" class="w-7 h-7 rounded-full bg-espresso text-white text-xs font-bold flex items-center justify-center">+</button>
+                            <span class="font-black text-xs w-5 text-center">${qty}</span>
+                            <button onclick="updateCart(${p.id}, -1)" class="w-7 h-7 rounded-full bg-white text-espresso text-xs font-bold flex items-center justify-center">-</button>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        // Format Order & Open WhatsApp
+        function sendWhatsAppOrder() {
+            const entries = Object.entries(cart);
+            if (entries.length === 0) return;
+
+            const name = document.getElementById('custName').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const notes = document.getElementById('custNotes').value.trim();
+
+            let total = 0;
+            let itemsLines = [];
+
+            entries.forEach(([id, qty], index) => {
+                const p = products.find(item => item.id === Number(id));
+                const subtotal = p.price * qty;
+                total += subtotal;
+                itemsLines.push(`${index + 1}. *${p.name}*\n   الكمية: ${qty} × ${p.price} = ${subtotal} د.إ`);
+            });
+
+            let message = `🧁 *طلب جديد - The Oven Sweets* 🧁\n`;
+            message += `━━━━━━━━━━━━━━\n`;
+            message += itemsLines.join('\n') + `\n`;
+            message += `━━━━━━━━━━━━━━\n`;
+            message += `💰 *الإجمالي:* ${total} درهم إماراتي\n`;
+            if (name) message += `👤 *الاسم:* ${name}\n`;
+            if (address) message += `📍 *المنطقة/العنوان:* ${address}\n`;
+            if (notes) message += `📝 *ملاحظات:* ${notes}\n`;
+            message += `━━━━━━━━━━━━━━\n`;
+            message += `شكراً لاختياركم حلويات الشيف شيخة ✨`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank', 'noopener');
+        }
+
+        // Drawer Controls
+        function toggleCartDrawer(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            if (open) {
+                updateCartUI();
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                }, 10);
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function toggleMenuDrawer(open) {
+            const overlay = document.getElementById('menuOverlay');
+            const drawer = document.getElementById('menuDrawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Toast Feedback
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
